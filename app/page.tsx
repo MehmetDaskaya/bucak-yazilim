@@ -25,7 +25,13 @@ export default function Home() {
     projects.forEach(p => {
       if (p.category) cats.add(p.category);
     });
-    return ['Tümü', ...Array.from(cats)].sort();
+    
+    let sortedCats = Array.from(cats).sort();
+    if (sortedCats.includes('Diğer')) {
+      sortedCats = sortedCats.filter(c => c !== 'Diğer');
+      sortedCats.push('Diğer');
+    }
+    return ['Tümü', ...sortedCats];
   }, [projects]);
 
   // Filter and search logic
@@ -110,9 +116,18 @@ export default function Home() {
               { name: 'Diyetisyen Ali Koşar', url: 'https://diyetisyenalikosar.com', image: '/live/diyetisyenalikosar.jpg' },
               { name: 'Üskümenzade', url: 'https://uskumenzade.com', image: '/live/uskumenzade.png' },
               { name: 'Makeup By Gökçe', url: 'https://makeupbygocke.com', image: '/live/makeupbygocke.jpg' },
-              { name: 'Future Verde', url: 'https://futureverde.com', image: '/live/futureverde.jpg' }
+              { name: 'Future Verde', url: 'https://futureverde.com', image: '/live/futureverde.jpg' },
+              { 
+                name: 'BuyShop', 
+                url: 'https://www.buyshop.com.tr/', 
+                image: '/live/buyshop.jpg',
+                apps: {
+                  ios: 'https://apps.apple.com/tr/app/buyshop-online-al%C4%B1%C5%9Fveri%C5%9F/id6744582274',
+                  android: 'https://play.google.com/store/apps/details?id=com.dascent.BuyShopApp&hl=en'
+                }
+              }
             ].map((site, idx) => (
-              <a key={idx} href={site.url} target="_blank" rel="noreferrer" className="group block bg-slate-800 border border-slate-700/50 rounded-2xl overflow-hidden hover:border-blue-500/50 transition-all hover:-translate-y-1 shadow-lg shadow-black/20">
+              <div key={idx} onClick={() => window.open(site.url, '_blank')} className="group cursor-pointer block bg-slate-800 border border-slate-700/50 rounded-2xl overflow-hidden hover:border-blue-500/50 transition-all hover:-translate-y-1 shadow-lg shadow-black/20">
                 <div className="aspect-[16/9] relative overflow-hidden bg-slate-900">
                   <img
                     src={site.image}
@@ -128,12 +143,30 @@ export default function Home() {
                   <div>
                     <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">{site.name}</h3>
                     <p className="text-slate-400 text-sm mt-1">{site.url.replace('https://', '')}</p>
+                    {site.apps && (
+                      <div className="flex gap-3 mt-4">
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); window.open(site.apps!.android, '_blank'); }} 
+                          className="flex items-center gap-1.5 px-3 py-1.5 bg-green-500/10 text-green-400 text-xs font-semibold rounded-lg hover:bg-green-500/20 transition-colors border border-green-500/20"
+                        >
+                          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414C17.523 15.3414 15.176 16.6384 12.002 16.6384C8.828 16.6384 6.481 15.3414 6.481 15.3414L5.275 17.4334L5.274 17.4354C5.109 17.7214 4.745 17.8224 4.457 17.6584C4.168 17.4944 4.067 17.1304 4.233 16.8424L4.234 16.8414L5.568 14.5294C4.048 13.5684 3.011 12.1154 2.802 10.4284L21.201 10.4284C20.992 12.1154 19.955 13.5684 18.435 14.5294L19.769 16.8424L19.77 16.8434C19.935 17.1314 19.834 17.4954 19.546 17.6594C19.257 17.8234 18.893 17.7224 18.728 17.4364L18.727 17.4344L17.523 15.3414ZM8.736 8.3584C8.736 8.8024 8.375 9.1624 7.929 9.1624C7.483 9.1624 7.121 8.8024 7.121 8.3584C7.121 7.9144 7.483 7.5544 7.929 7.5544C8.375 7.5544 8.736 7.9144 8.736 8.3584ZM16.879 8.3584C16.879 8.8024 16.518 9.1624 16.072 9.1624C15.626 9.1624 15.265 8.8024 15.265 8.3584C15.265 7.9144 15.626 7.5544 16.072 7.5544C16.518 7.5544 16.879 7.9144 16.879 8.3584Z"/></svg>
+                          Android
+                        </button>
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); window.open(site.apps!.ios, '_blank'); }} 
+                          className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 text-slate-800 text-xs font-semibold rounded-lg hover:bg-white transition-colors border border-slate-200"
+                        >
+                          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 14.86c-0.021 3.197 2.609 4.202 2.651 4.221-0.027 0.082-0.422 1.442-1.385 2.852-0.835 1.222-1.706 2.433-3.070 2.454-1.343 0.021-1.776-0.796-3.308-0.796-1.533 0-2.008 0.776-3.329 0.817-1.362 0.043-2.348-1.294-3.189-2.515-1.721-2.492-3.036-7.039-1.272-10.106 0.875-1.521 2.441-2.479 4.148-2.5 1.303-0.021 2.525 0.884 3.308 0.884 0.781 0 2.274-1.077 3.865-0.916 0.658 0.028 2.507 0.264 3.693 2.001-0.093 0.059-2.203 1.288-2.113 3.604zM14.939 5.347c0.725-0.875 1.213-2.091 1.079-3.31-0.999 0.042-2.261 0.669-3.006 1.543-0.662 0.767-1.246 2.006-1.092 3.204 1.115 0.087 2.296-0.564 3.019-1.437z"/></svg>
+                          iOS
+                        </button>
+                      </div>
+                    )}
                   </div>
                   <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                   </div>
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </div>
