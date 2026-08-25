@@ -15,7 +15,7 @@ interface Project {
 
 export default function Home() {
   const projects: Project[] = projectsData as Project[];
-  
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('Tümü');
 
@@ -35,19 +35,19 @@ export default function Home() {
       if (selectedCategory !== 'Tümü' && project.category !== selectedCategory) {
         return false;
       }
-      
+
       // Fuzzy search
       if (searchQuery.trim() !== '') {
         const query = searchQuery.toLowerCase();
         const matchName = project.name?.toLowerCase().includes(query);
         const matchDesc = project.description?.toLowerCase().includes(query);
         const matchCat = project.category?.toLowerCase().includes(query);
-        
+
         if (!matchName && !matchDesc && !matchCat) {
           return false;
         }
       }
-      
+
       return true;
     });
   }, [projects, searchQuery, selectedCategory]);
@@ -97,6 +97,48 @@ export default function Home() {
         </div>
       </header>
 
+      {/* Live Projects */}
+      <section id="canli-projeler" className="py-24 px-6 bg-slate-900/50 border-y border-slate-800">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-12 text-center md:text-left">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Canlı Projeler</h2>
+            <p className="text-slate-400">Halihazırda yayında olan ve müşterilerimiz için başarıyla tamamladığımız projelerden bazıları.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            {[
+              { name: 'Diyetisyen Ali Koşar', url: 'https://diyetisyenalikosar.com', image: '/live/diyetisyenalikosar.jpg' },
+              { name: 'Üskümenzade', url: 'https://uskumenzade.com', image: '/live/uskumenzade.png' },
+              { name: 'Makeup By Gökçe', url: 'https://makeupbygocke.com', image: '/live/makeupbygocke.jpg' },
+              { name: 'Future Verde', url: 'https://futureverde.com', image: '/live/futureverde.jpg' }
+            ].map((site, idx) => (
+              <a key={idx} href={site.url} target="_blank" rel="noreferrer" className="group block bg-slate-800 border border-slate-700/50 rounded-2xl overflow-hidden hover:border-blue-500/50 transition-all hover:-translate-y-1 shadow-lg shadow-black/20">
+                <div className="aspect-[16/9] relative overflow-hidden bg-slate-900">
+                  <img
+                    src={site.image}
+                    alt={site.name}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextElementSibling?.classList.remove('hidden'); }}
+                  />
+                  <div className="hidden absolute inset-0 flex items-center justify-center text-slate-500 font-medium bg-slate-800">Görsel Yüklenemedi</div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60" />
+                </div>
+                <div className="p-6 flex items-center justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">{site.name}</h3>
+                    <p className="text-slate-400 text-sm mt-1">{site.url.replace('https://', '')}</p>
+                  </div>
+                  <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Gallery */}
       <section id="projeler" className="py-24 px-6 bg-slate-900 relative">
         <div className="max-w-7xl mx-auto">
@@ -125,18 +167,17 @@ export default function Home() {
                 className="w-full bg-slate-800/50 border border-slate-700 rounded-xl pl-12 pr-4 py-4 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all shadow-inner"
               />
             </div>
-            
+
             {/* Category Pills */}
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    selectedCategory === cat 
-                      ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30 border border-blue-500' 
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${selectedCategory === cat
+                      ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30 border border-blue-500'
                       : 'bg-slate-800/50 text-slate-400 hover:text-white hover:bg-slate-700 border border-slate-700/50 hover:border-slate-600'
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>
@@ -147,7 +188,7 @@ export default function Home() {
           {filteredProjects.length === 0 ? (
             <div className="text-center py-32 border border-slate-800 rounded-2xl bg-slate-800/50">
               <p className="text-slate-400 text-lg mb-2">Aramanıza uygun şablon bulunamadı.</p>
-              <button onClick={() => {setSearchQuery(''); setSelectedCategory('Tümü');}} className="text-blue-400 hover:text-blue-300 underline underline-offset-4">Filtreleri Temizle</button>
+              <button onClick={() => { setSearchQuery(''); setSelectedCategory('Tümü'); }} className="text-blue-400 hover:text-blue-300 underline underline-offset-4">Filtreleri Temizle</button>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -155,8 +196,8 @@ export default function Home() {
                 <div key={idx} className="group bg-slate-800/50 border border-slate-700/50 rounded-2xl overflow-hidden hover:border-slate-600 transition-all hover:-translate-y-1">
                   <div className="aspect-video relative overflow-hidden bg-slate-800">
                     {project.thumbnail ? (
-                      <img 
-                        src={project.thumbnail} 
+                      <img
+                        src={project.thumbnail}
                         alt={project.name}
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                         loading="lazy"
@@ -166,9 +207,6 @@ export default function Home() {
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60" />
                     <div className="absolute bottom-4 left-4 flex gap-2">
-                      <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-white/10 backdrop-blur-md text-white rounded-md border border-white/10">
-                        {project.id.toUpperCase()}
-                      </span>
                       {project.category && (
                         <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 backdrop-blur-md text-blue-300 rounded-md border border-blue-500/20">
                           {project.category}
@@ -176,22 +214,22 @@ export default function Home() {
                       )}
                     </div>
                   </div>
-                  
+
                   <div className="p-6">
                     <h3 className="text-xl font-bold text-white mb-2">{project.name}</h3>
                     <p className="text-slate-400 text-sm line-clamp-2 mb-6">
                       {project.description}
                     </p>
                     <div className="flex gap-3">
-                      <a 
-                        href={project.url} 
-                        target="_blank" 
+                      <a
+                        href={project.url}
+                        target="_blank"
                         rel="noreferrer"
                         className="flex-1 px-4 py-2.5 bg-blue-600/10 hover:bg-blue-600/20 text-blue-400 text-sm font-semibold rounded-lg text-center transition-colors border border-blue-500/20"
                       >
                         Demoyu Gör
                       </a>
-                      <a 
+                      <a
                         href="https://wa.me/905428123081"
                         target="_blank"
                         rel="noreferrer"
@@ -216,9 +254,9 @@ export default function Home() {
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Projenizi Başlatalım</h2>
           <p className="text-slate-400 mb-12">Beğendiğiniz şablonu işletmenize özel olarak uyarlayabilir veya yepyeni bir tasarım oluşturabiliriz. Hemen WhatsApp üzerinden iletişime geçin.</p>
-          
+
           <a href="https://wa.me/905428123081" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl transition-all shadow-lg shadow-green-500/25">
-             WhatsApp'tan Mesaj Gönder
+            WhatsApp'tan Mesaj Gönder
           </a>
         </div>
       </section>
