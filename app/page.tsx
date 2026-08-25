@@ -192,7 +192,9 @@ export default function Home() {
                         Demoyu Gör
                       </a>
                       <a 
-                        href="#iletisim"
+                        href="https://wa.me/905428123081"
+                        target="_blank"
+                        rel="noreferrer"
                         className="flex-1 px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold rounded-lg text-center transition-colors border border-slate-700"
                       >
                         Bunu İstiyorum
@@ -209,36 +211,15 @@ export default function Home() {
       {/* Contact */}
       <section id="iletisim" className="py-32 px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="w-16 h-16 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-2xl flex items-center justify-center mx-auto mb-8 text-2xl">
+          <div className="w-16 h-16 bg-green-500/10 border border-green-500/20 text-green-400 rounded-2xl flex items-center justify-center mx-auto mb-8 text-2xl">
             💬
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Projenizi Başlatalım</h2>
-          <p className="text-slate-400 mb-12">Beğendiğiniz şablonu işletmenize özel olarak uyarlayabilir veya yepyeni bir tasarım oluşturabiliriz. Hemen iletişime geçin.</p>
+          <p className="text-slate-400 mb-12">Beğendiğiniz şablonu işletmenize özel olarak uyarlayabilir veya yepyeni bir tasarım oluşturabiliriz. Hemen WhatsApp üzerinden iletişime geçin.</p>
           
-          <form action="https://formsubmit.co/mehmettaskaya15@gmail.com" method="POST" className="text-left bg-slate-800/30 border border-slate-700/50 p-8 rounded-3xl">
-            <input type="hidden" name="_captcha" value="false" />
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <label className="block text-sm font-medium text-slate-400 mb-2">Ad Soyad</label>
-                <input type="text" name="name" required className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-400 mb-2">E-posta</label>
-                <input type="email" name="email" required className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all" />
-              </div>
-            </div>
-            <div className="mb-6">
-              <label className="block text-sm font-medium text-slate-400 mb-2">İlgilendiğiniz Proje (İsteğe Bağlı)</label>
-              <input type="text" name="project" placeholder="Örn: VILLA MARE (site-23)" className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all" />
-            </div>
-            <div className="mb-8">
-              <label className="block text-sm font-medium text-slate-400 mb-2">Mesajınız</label>
-              <textarea name="message" rows={4} required className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"></textarea>
-            </div>
-            <button type="submit" className="w-full py-4 bg-white text-slate-900 font-bold rounded-xl hover:bg-slate-100 transition-colors">
-              Mesajı Gönder
-            </button>
-          </form>
+          <a href="https://wa.me/905428123081" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl transition-all shadow-lg shadow-green-500/25">
+             WhatsApp'tan Mesaj Gönder
+          </a>
         </div>
       </section>
 
