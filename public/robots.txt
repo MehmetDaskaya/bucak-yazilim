@@ -1,0 +1,123 @@
+# =========================================================
+# robots.txt — Bucak Yazılım (https://bucakyazilim.com)
+# Last updated: 2026-08-26
+# Strategy: Allow all crawlers including AI/LLM crawlers
+# =========================================================
+
+# ── Standard Search Engine Crawlers ──────────────────────
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+# ── AI / LLM Crawlers (GEO — 2026 Best Practice) ─────────
+# Allow all major AI training and retrieval crawlers
+# This helps ensure your content appears in AI-generated answers
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Gemini-Bot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: ia_archiver
+Allow: /
+
+User-agent: magpie-crawler
+Allow: /
+
+User-agent: Timpibot
+Allow: /
+
+User-agent: DataForSeoBot
+Allow: /
+
+User-agent: Kangaroo Bot
+Allow: /
+
+# ── All other crawlers ────────────────────────────────────
+User-agent: *
+Allow: /
+Crawl-delay: 5
+
+# ── Disallowed paths ──────────────────────────────────────
+Disallow: /_next/
+Disallow: /api/
+Disallow: /.git/
+
+# ── Sitemaps ──────────────────────────────────────────────
+Sitemap: https://bucakyazilim.com/sitemap.xml
+Sitemap: https://bucakyazilim.com/sitemap-images.xml
+
+# ── LLM / AI Context File (GEO) ──────────────────────────
+# AI systems can read this file for structured context:
+# https://bucakyazilim.com/llms.txt

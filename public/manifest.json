@@ -1,0 +1,33 @@
+{
+  "name": "Bucak Yazılım",
+  "short_name": "BucakYazılım",
+  "description": "Türkiye'nin yapay zeka destekli web tasarım stüdyosu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e40af",
+  "orientation": "portrait-primary",
+  "lang": "tr-TR",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "label": "Bucak Yazılım Ana Sayfa"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://bucakyazilim.com"
+    }
+  ]
+}

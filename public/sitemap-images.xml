@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://bucakyazilim.com/</loc>
+    <image:image>
+      <image:loc>https://bucakyazilim.com/og-image.png</image:loc>
+      <image:title>Bucak Yazılım — Yapay Zeka Destekli Web Tasarım Stüdyosu</image:title>
+      <image:caption>Türkiye'nin en modern AI destekli web tasarım ve yazılım firması</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bucakyazilim.com/live/diyetisyenalikosar.jpg</image:loc>
+      <image:title>Diyetisyen Ali Koşar Web Sitesi</image:title>
+      <image:caption>Bucak Yazılım tarafından geliştirilen diyetisyen web sitesi</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bucakyazilim.com/live/uskumenzade.png</image:loc>
+      <image:title>Üskümenzade E-Ticaret Web Sitesi</image:title>
+      <image:caption>Bucak Yazılım tarafından geliştirilen e-ticaret çözümü</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bucakyazilim.com/live/makeupbygocke.jpg</image:loc>
+      <image:title>Makeup By Gökçe Portfolyo Sitesi</image:title>
+      <image:caption>Bucak Yazılım tarafından geliştirilen makyaj sanatçısı web sitesi</image:caption>
+    </image:image>
+  </url>
+</urlset>
