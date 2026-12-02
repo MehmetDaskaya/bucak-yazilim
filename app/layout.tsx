@@ -1,12 +1,20 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { IBM_Plex_Mono, Schibsted_Grotesk } from 'next/font/google';
 import Script from 'next/script';
 import '../globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
+// latin-ext: Türkçe karakterler (ş, ğ, ı, İ) için şart.
+const sans = Schibsted_Grotesk({
+  subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-sans',
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  weight: ['400', '500'],
+  variable: '--font-mono',
 });
 
 const SITE_URL = 'https://bucakyazilim.com';
@@ -185,11 +193,7 @@ export const metadata: Metadata = {
 
   // ── Icons ─────────────────────────────────────────────────────────────────
   icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-touch-icon.png',
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
   },
 
   // ── Manifest ──────────────────────────────────────────────────────────────
@@ -202,10 +206,10 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
-    { media: '(prefers-color-scheme: light)', color: '#1e40af' },
+    { media: '(prefers-color-scheme: dark)', color: '#111111' },
+    { media: '(prefers-color-scheme: light)', color: '#EFEEEA' },
   ],
-  colorScheme: 'dark light',
+  colorScheme: 'light',
 };
 
 // ─── JSON-LD Structured Data ──────────────────────────────────────────────────
@@ -252,7 +256,6 @@ const organizationSchema = {
       telephone: '+90-542-812-3081',
       contactType: 'customer service',
       availableLanguage: ['Turkish', 'English'],
-      contactOption: 'TollFree',
     },
   ],
   sameAs: [
@@ -309,14 +312,6 @@ const webSiteSchema = {
   description: SITE_DESCRIPTION,
   publisher: { '@id': `${SITE_URL}/#organization` },
   inLanguage: 'tr-TR',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${SITE_URL}/?q={search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
-  },
   dateModified: new Date().toISOString().split('T')[0],
 };
 
@@ -336,14 +331,10 @@ const breadcrumbSchema = {
 // ─── Layout Component ─────────────────────────────────────────────────────────
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr" dir="ltr" className={inter.variable}>
+    <html lang="tr" dir="ltr" className={`${sans.variable} ${mono.variable}`}>
       <head>
         {/* DNS Prefetch for performance */}
-        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
         <link rel="dns-prefetch" href="//wa.me" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
         {/* Structured Data — Organization */}
         <Script
@@ -369,7 +360,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="beforeInteractive"
         />
       </head>
-      <body className={`${inter.className} antialiased`}>{children}</body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

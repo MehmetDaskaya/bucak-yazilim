@@ -12,35 +12,35 @@ export const metadata: Metadata = {
 // Reusable building blocks ─────────────────────────────────────────────────
 function H2({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight text-[#FFFFFF] mt-12 mb-4">
+    <h2 className="text-xl md:text-2xl font-bold tracking-tight text-ink mt-12 mb-4">
       {children}
     </h2>
   );
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="text-[#A1A1AA] text-sm md:text-base font-light leading-relaxed mb-4">{children}</p>;
+  return <p className="text-muted text-sm md:text-base font-light leading-relaxed mb-4">{children}</p>;
 }
 
 function LI({ children }: { children: React.ReactNode }) {
-  return <li className="text-[#A1A1AA] text-sm md:text-base font-light leading-relaxed mb-2">{children}</li>;
+  return <li className="text-muted text-sm md:text-base font-light leading-relaxed mb-2">{children}</li>;
 }
 
 export default function TermsOfUse() {
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#FFFFFF] selection:bg-[#FACC15] selection:text-[#0A0A0A]">
+    <div className="min-h-screen bg-paper text-ink selection:bg-ink selection:text-white">
       {/* Header */}
-      <header className="border-b border-[#3F3F46]/40 bg-[#0A0A0A]/90 backdrop-blur-lg">
+      <header className="border-b border-rule/40 bg-paper/90 backdrop-blur-lg">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link href="/" aria-label="Bucak Yazılım Ana Sayfa" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 border-2 border-[#FACC15] flex items-center justify-center">
-              <span className="text-xl font-black text-[#FFFFFF] group-hover:text-[#FACC15] transition-colors">B</span>
+            <div className="w-10 h-10 border-2 border-ink flex items-center justify-center">
+              <span className="text-xl font-black text-ink group-hover:underline transition-colors">B</span>
             </div>
             <span className="text-lg font-black uppercase tracking-[0.15em]">
-              Bucak <span className="text-[#FACC15]">Yazılım</span>
+              Bucak <span className="text-ink">Yazılım</span>
             </span>
           </Link>
-          <Link href="/" className="text-xs text-[#52525B] font-bold uppercase tracking-widest hover:text-[#FACC15] transition-colors">
+          <Link href="/" className="text-xs text-muted font-bold uppercase tracking-widest hover:underline transition-colors">
             ← Ana Sayfa
           </Link>
         </div>
@@ -48,32 +48,32 @@ export default function TermsOfUse() {
 
       {/* Content */}
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <span className="block text-[#FACC15] text-xs font-mono tracking-[0.3em] uppercase mb-4">Detective Case</span>
-        <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-4">
+        <span className="block text-ink text-xs font-mono tracking-[0.3em] uppercase mb-4">Detective Case</span>
+        <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
           Kullanım Koşulları<br />
-          <span className="text-[#52525B] text-2xl md:text-3xl">Terms of Use</span>
+          <span className="text-muted text-2xl md:text-3xl">Terms of Use</span>
         </h1>
-        <p className="text-[#52525B] text-xs font-mono uppercase tracking-widest mb-12">
+        <p className="text-muted text-xs font-mono uppercase tracking-widest mb-12">
           Son güncelleme / Last updated: 21 Ekim 2026 / October 21, 2026
         </p>
 
         {/* ── Türkçe ─────────────────────────────────────────────────────── */}
         <section aria-labelledby="tr-baslik">
-          <div className="inline-block border border-[#3F3F46] px-4 py-1.5 text-xs font-black uppercase tracking-widest text-[#FACC15] mb-6">
+          <div className="inline-block border border-rule px-4 py-1.5 text-xs font-black uppercase tracking-widest text-ink mb-6">
             Türkçe
           </div>
 
           <P>
             Bu koşullar Detective Case uygulamasını (&quot;Uygulama&quot;) kullanımınızı düzenler. Uygulamayı indirerek bu
             koşulları kabul etmiş olursunuz. Sağlayıcı: Bucak Yazılım, Bucak, Burdur, Türkiye,{' '}
-            <a href="mailto:mehmettaskaya15@gmail.com" className="text-[#FACC15] hover:underline">mehmettaskaya15@gmail.com</a>.
+            <a href="mailto:mehmettaskaya15@gmail.com" className="text-ink hover:underline">mehmettaskaya15@gmail.com</a>.
           </P>
 
           <H2>1. Lisans</H2>
           <P>
             Size Uygulamayı kişisel ve ticari olmayan amaçla kullanmanız için devredilemez, münhasır olmayan bir lisans
             veriyoruz. Apple cihazlarında Apple&apos;ın standart Son Kullanıcı Lisans Sözleşmesi (
-            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer noopener" className="text-[#FACC15] hover:underline">
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer noopener" className="text-ink hover:underline">
               https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
             </a>
             ) de geçerlidir.
@@ -129,29 +129,29 @@ export default function TermsOfUse() {
 
           <P>
             İletişim:{' '}
-            <a href="mailto:mehmettaskaya15@gmail.com" className="text-[#FACC15] hover:underline">mehmettaskaya15@gmail.com</a>
+            <a href="mailto:mehmettaskaya15@gmail.com" className="text-ink hover:underline">mehmettaskaya15@gmail.com</a>
           </P>
         </section>
 
-        <hr className="border-[#3F3F46]/40 my-16" />
+        <hr className="border-rule/40 my-16" />
 
         {/* ── English ────────────────────────────────────────────────────── */}
         <section aria-labelledby="en-baslik">
-          <div className="inline-block border border-[#3F3F46] px-4 py-1.5 text-xs font-black uppercase tracking-widest text-[#FACC15] mb-6">
+          <div className="inline-block border border-rule px-4 py-1.5 text-xs font-black uppercase tracking-widest text-ink mb-6">
             English
           </div>
 
           <P>
             These terms govern your use of the Detective Case app (&quot;the App&quot;). By downloading the App you accept them.
             Provider: Bucak Yazılım, Bucak, Burdur, Türkiye,{' '}
-            <a href="mailto:mehmettaskaya15@gmail.com" className="text-[#FACC15] hover:underline">mehmettaskaya15@gmail.com</a>.
+            <a href="mailto:mehmettaskaya15@gmail.com" className="text-ink hover:underline">mehmettaskaya15@gmail.com</a>.
           </P>
 
           <H2>1. License</H2>
           <P>
             We grant you a personal, non-commercial, non-transferable, non-exclusive license to use the App. On Apple devices
             Apple&apos;s Standard EULA (
-            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer noopener" className="text-[#FACC15] hover:underline">
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer noopener" className="text-ink hover:underline">
               https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
             </a>
             ) also applies.
@@ -196,14 +196,14 @@ export default function TermsOfUse() {
 
           <P>
             Contact:{' '}
-            <a href="mailto:mehmettaskaya15@gmail.com" className="text-[#FACC15] hover:underline">mehmettaskaya15@gmail.com</a>
+            <a href="mailto:mehmettaskaya15@gmail.com" className="text-ink hover:underline">mehmettaskaya15@gmail.com</a>
           </P>
         </section>
 
         {/* Back link */}
-        <div className="mt-16 pt-8 border-t border-[#3F3F46]/40 flex items-center justify-between text-xs font-mono text-[#3F3F46]">
+        <div className="mt-16 pt-8 border-t border-rule/40 flex items-center justify-between text-xs font-mono text-muted">
           <span>&copy; {new Date().getFullYear()} Bucak Yazılım</span>
-          <Link href="/privacy" className="uppercase tracking-widest hover:text-[#FACC15] transition-colors">
+          <Link href="/privacy" className="uppercase tracking-widest hover:underline transition-colors">
             Gizlilik Politikası →
           </Link>
         </div>

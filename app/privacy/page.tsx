@@ -12,31 +12,31 @@ export const metadata: Metadata = {
 // Reusable building blocks ─────────────────────────────────────────────────
 function H2({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight text-[#FFFFFF] mt-12 mb-4">
+    <h2 className="text-xl md:text-2xl font-bold tracking-tight text-ink mt-12 mb-4">
       {children}
     </h2>
   );
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="text-[#A1A1AA] text-sm md:text-base font-light leading-relaxed mb-4">{children}</p>;
+  return <p className="text-muted text-sm md:text-base font-light leading-relaxed mb-4">{children}</p>;
 }
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#FFFFFF] selection:bg-[#FACC15] selection:text-[#0A0A0A]">
+    <div className="min-h-screen bg-paper text-ink selection:bg-ink selection:text-white">
       {/* Header */}
-      <header className="border-b border-[#3F3F46]/40 bg-[#0A0A0A]/90 backdrop-blur-lg">
+      <header className="border-b border-rule/40 bg-paper/90 backdrop-blur-lg">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link href="/" aria-label="Bucak Yazılım Ana Sayfa" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 border-2 border-[#FACC15] flex items-center justify-center">
-              <span className="text-xl font-black text-[#FFFFFF] group-hover:text-[#FACC15] transition-colors">B</span>
+            <div className="w-10 h-10 border-2 border-ink flex items-center justify-center">
+              <span className="text-xl font-black text-ink group-hover:underline transition-colors">B</span>
             </div>
             <span className="text-lg font-black uppercase tracking-[0.15em]">
-              Bucak <span className="text-[#FACC15]">Yazılım</span>
+              Bucak <span className="text-ink">Yazılım</span>
             </span>
           </Link>
-          <Link href="/" className="text-xs text-[#52525B] font-bold uppercase tracking-widest hover:text-[#FACC15] transition-colors">
+          <Link href="/" className="text-xs text-muted font-bold uppercase tracking-widest hover:underline transition-colors">
             ← Ana Sayfa
           </Link>
         </div>
@@ -44,24 +44,24 @@ export default function PrivacyPolicy() {
 
       {/* Content */}
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <span className="block text-[#FACC15] text-xs font-mono tracking-[0.3em] uppercase mb-4">Detective Case</span>
-        <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-4">
+        <span className="block text-ink text-xs font-mono tracking-[0.3em] uppercase mb-4">Detective Case</span>
+        <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
           Gizlilik Politikası<br />
-          <span className="text-[#52525B] text-2xl md:text-3xl">Privacy Policy</span>
+          <span className="text-muted text-2xl md:text-3xl">Privacy Policy</span>
         </h1>
-        <p className="text-[#52525B] text-xs font-mono uppercase tracking-widest mb-12">
+        <p className="text-muted text-xs font-mono uppercase tracking-widest mb-12">
           Son güncelleme / Last updated: 21 Ekim 2026 / October 21, 2026
         </p>
 
         {/* ── Türkçe ─────────────────────────────────────────────────────── */}
         <section aria-labelledby="tr-baslik">
-          <div className="inline-block border border-[#3F3F46] px-4 py-1.5 text-xs font-black uppercase tracking-widest text-[#FACC15] mb-6">
+          <div className="inline-block border border-rule px-4 py-1.5 text-xs font-black uppercase tracking-widest text-ink mb-6">
             Türkçe
           </div>
 
           <P>
             Veri sorumlusu: Bucak Yazılım, Bucak, Burdur, Türkiye. İletişim:{' '}
-            <a href="mailto:mehmettaskaya15@gmail.com" className="text-[#FACC15] hover:underline">mehmettaskaya15@gmail.com</a>
+            <a href="mailto:mehmettaskaya15@gmail.com" className="text-ink hover:underline">mehmettaskaya15@gmail.com</a>
           </P>
           <P>
             Detective Case (&quot;Uygulama&quot;) hesap açmanızı istemez. Adınızı, e-posta adresinizi, konumunuzu, rehberinizi,
@@ -80,7 +80,7 @@ export default function PrivacyPolicy() {
             RevenueCat, Inc. (ABD) şu verileri işler: rastgele oluşturulmuş anonim bir kullanıcı kimliği, satın
             alma/abonelik kayıtları (ürün, tarih, fiyat, para birimi, mağaza işlem kimliği), cihaz ve uygulama bilgisi
             (işletim sistemi sürümü, uygulama sürümü, ülke/dil) ve IP adresi. RevenueCat gizlilik politikası:{' '}
-            <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noreferrer noopener" className="text-[#FACC15] hover:underline">
+            <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noreferrer noopener" className="text-ink hover:underline">
               https://www.revenuecat.com/privacy
             </a>
           </P>
@@ -116,7 +116,7 @@ export default function PrivacyPolicy() {
           <P>
             KVKK md. 11 ve GDPR kapsamında verilerinize erişme, düzeltme, silme, işlemeye itiraz etme ve şikâyet hakkınız
             vardır. Talepleriniz için{' '}
-            <a href="mailto:mehmettaskaya15@gmail.com" className="text-[#FACC15] hover:underline">mehmettaskaya15@gmail.com</a>{' '}
+            <a href="mailto:mehmettaskaya15@gmail.com" className="text-ink hover:underline">mehmettaskaya15@gmail.com</a>{' '}
             adresine yazın. Türkiye&apos;de Kişisel Verileri Koruma Kurulu&apos;na başvurabilirsiniz.
           </P>
 
@@ -124,17 +124,17 @@ export default function PrivacyPolicy() {
           <P>Bu politikayı güncellersek bu sayfadaki tarihi değiştiririz.</P>
         </section>
 
-        <hr className="border-[#3F3F46]/40 my-16" />
+        <hr className="border-rule/40 my-16" />
 
         {/* ── English ────────────────────────────────────────────────────── */}
         <section aria-labelledby="en-baslik">
-          <div className="inline-block border border-[#3F3F46] px-4 py-1.5 text-xs font-black uppercase tracking-widest text-[#FACC15] mb-6">
+          <div className="inline-block border border-rule px-4 py-1.5 text-xs font-black uppercase tracking-widest text-ink mb-6">
             English
           </div>
 
           <P>
             Controller: Bucak Yazılım, Bucak, Burdur, Türkiye. Contact:{' '}
-            <a href="mailto:mehmettaskaya15@gmail.com" className="text-[#FACC15] hover:underline">mehmettaskaya15@gmail.com</a>
+            <a href="mailto:mehmettaskaya15@gmail.com" className="text-ink hover:underline">mehmettaskaya15@gmail.com</a>
           </P>
           <P>
             Detective Case (&quot;the App&quot;) does not require an account. It does not access your name, email, location,
@@ -151,7 +151,7 @@ export default function PrivacyPolicy() {
             details. To validate and restore purchases, our provider RevenueCat, Inc. (USA) processes: a random anonymous user
             ID, purchase and subscription records (product, date, price, currency, store transaction ID), device and app
             information (OS version, app version, country/language) and IP address. RevenueCat privacy policy:{' '}
-            <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noreferrer noopener" className="text-[#FACC15] hover:underline">
+            <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noreferrer noopener" className="text-ink hover:underline">
               https://www.revenuecat.com/privacy
             </a>
           </P>
@@ -182,7 +182,7 @@ export default function PrivacyPolicy() {
           <P>
             You may request access, correction, deletion or object to processing, and complain to your data protection
             authority. Contact{' '}
-            <a href="mailto:mehmettaskaya15@gmail.com" className="text-[#FACC15] hover:underline">mehmettaskaya15@gmail.com</a>.
+            <a href="mailto:mehmettaskaya15@gmail.com" className="text-ink hover:underline">mehmettaskaya15@gmail.com</a>.
           </P>
 
           <H2>Changes</H2>
@@ -190,9 +190,9 @@ export default function PrivacyPolicy() {
         </section>
 
         {/* Back link */}
-        <div className="mt-16 pt-8 border-t border-[#3F3F46]/40 flex items-center justify-between text-xs font-mono text-[#3F3F46]">
+        <div className="mt-16 pt-8 border-t border-rule/40 flex items-center justify-between text-xs font-mono text-muted">
           <span>&copy; {new Date().getFullYear()} Bucak Yazılım</span>
-          <Link href="/terms" className="uppercase tracking-widest hover:text-[#FACC15] transition-colors">
+          <Link href="/terms" className="uppercase tracking-widest hover:underline transition-colors">
             Kullanım Koşulları →
           </Link>
         </div>

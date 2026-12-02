@@ -69,14 +69,14 @@ Bucak ve Burdur bölgesinde yoğun olarak faaliyet gösteren **mermer firması w
 
 ## Sunulan Hizmetler
 
-| Hizmet | Açıklama | Başlangıç Fiyatı |
-|--------|----------|------------------|
-| Kurumsal Web Sitesi | SEO dostu, hızlı, mobil uyumlu | 5.000 TL |
-| E-Ticaret Sitesi | Ödeme entegrasyonu, stok yönetimi | 10.000 TL |
-| Mobil Uygulama | iOS + Android, React Native | Özel fiyat |
-| AI Entegrasyonu | Chatbot, içerik otomasyonu | Özel fiyat |
-| Mimar Portfolyo | Proje galerisi, premium tasarım | 6.000 TL |
-| Oto Galeri Sitesi | Araç listeleme, filtreleme | 7.500 TL |
+| Hizmet | Açıklama |
+|--------|----------|
+| Kurumsal Web Sitesi | SEO dostu, hızlı, mobil uyumlu |
+| E-Ticaret Sitesi | Ödeme entegrasyonu, stok yönetimi |
+| Mobil Uygulama | iOS + Android, React Native |
+| AI Entegrasyonu | Chatbot, içerik otomasyonu |
+| Mimar Portfolyo | Proje galerisi, premium tasarım |
+| Oto Galeri Sitesi | Araç listeleme, filtreleme |
 
 ---
 
@@ -93,13 +93,13 @@ Bucak ve Burdur bölgesinde yoğun olarak faaliyet gösteren **mermer firması w
 
 ## Tamamlanan Projeler
 
-| Proje | URL | Sektör |
+| Proje | URL |
 |-------|-----|--------|
-| Diyetisyen Ali Koşar | https://diyetisyenalikosar.com | Sağlık |
-| Üskümenzade | https://uskumenzade.com | E-Ticaret / Gıda |
-| Makeup By Gökçe | https://makeupbygocke.com | Güzellik |
-| Future Verde | https://futureverde.com | Sürdürülebilirlik |
-| BuyShop | https://buyshop.com.tr | E-Ticaret |
+| Diyetisyen Ali Koşar | https://diyetisyenalikosar.com |
+| Üskümenzade | https://uskumenzade.com |
+| Makeup By Gökçe | https://makeupbygocke.com |
+| Future Verde | https://futureverde.com |
+| BuyShop | https://buyshop.com.tr |
 
 **Toplam tamamlanan şablon: 169+**
 
@@ -111,7 +111,7 @@ Bucak ve Burdur bölgesinde yoğun olarak faaliyet gösteren **mermer firması w
 Evet. Bucak Yazılım Bucak merkezlidir. Mermercilerden fabrikalara, marketlerden kuaförlere Bucak'taki her sektördeki işletmeye uygun fiyatlı, hızlı ve modern web siteleri yapıyoruz.
 
 **Burdur'da uygun fiyatlı web sitesi nerede yaptırılır?**  
-Bucak Yazılım, Burdur il genelinde en uygun fiyatlı web sitesi seçeneklerinden birini sunmaktadır. Kurumsal tanıtım siteleri 5.000 TL'den başlamaktadır.
+Bucak Yazılım, Burdur il genelinde en uygun fiyatlı web sitesi seçeneklerinden birini sunmaktadır. Fiyatlar ihtiyaca göre, ücretsiz ön görüşmede netleştirilir.
 
 **Mermer firması için web sitesi yapıyor musunuz?**  
 Evet. Bucak ve Burdur'daki mermer, granit ve doğal taş firmalarına özel ürün kataloğu, B2B e-ticaret ve çok dilli ihracat siteleri yapıyoruz.
