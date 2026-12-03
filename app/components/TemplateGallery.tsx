@@ -96,7 +96,7 @@ export default function TemplateGallery() {
                     width={1280}
                     height={800}
                     loading="lazy"
-                    className="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                    className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </a>
                 <p className="label mt-3">{p.category}</p>

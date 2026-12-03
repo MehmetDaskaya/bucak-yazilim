@@ -67,7 +67,7 @@ export const works: Work[] = [
     sector: 'Sağlık',
     status: 'Yayında',
     url: 'https://diyetisyenalikosar.com',
-    images: [{ src: '/work/diyetisyenalikosar.jpg', w: 1280, h: 720, alt: 'Diyetisyen Ali Koşar web sitesi' }],
+    images: [{ src: '/work/diyetisyenalikosar.jpg', w: 1600, h: 1000, alt: 'Diyetisyen Ali Koşar web sitesi' }],
     layout: 'wide',
   },
   {

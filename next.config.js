@@ -9,6 +9,14 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 2592000,
   },
+  // Demolar statik dışa aktarım: menüler /demos/site-X/hizmetler gibi uzantısız linkler veriyor,
+  // dosya ise hizmetler.html. Bu eşleme olmadan her alt sayfa 404 ("Bu sayfa demoda yok") veriyordu.
+  async rewrites() {
+    return [
+      { source: '/demos/:site(site-\\d+)', destination: '/demos/:site/index.html' },
+      { source: '/demos/:site(site-\\d+)/:page([a-z0-9-]+)', destination: '/demos/:site/:page.html' },
+    ];
+  },
   async headers() {
     return [
       {

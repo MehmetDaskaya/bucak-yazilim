@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Wordmark } from '../components/icons';
 
 export const metadata: Metadata = {
   title: 'Detective Case Kullanım Koşulları / Terms of Use',
@@ -30,17 +31,12 @@ export default function TermsOfUse() {
   return (
     <div className="min-h-screen bg-paper text-ink selection:bg-ink selection:text-white">
       {/* Header */}
-      <header className="border-b border-rule/40 bg-paper/90 backdrop-blur-lg">
+      <header className="bg-ink text-paper">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <Link href="/" aria-label="Bucak Yazılım Ana Sayfa" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 border-2 border-ink flex items-center justify-center">
-              <span className="text-xl font-black text-ink group-hover:underline transition-colors">B</span>
-            </div>
-            <span className="text-lg font-black uppercase tracking-[0.15em]">
-              Bucak <span className="text-ink">Yazılım</span>
-            </span>
+          <Link href="/" aria-label="Bucak Yazılım Ana Sayfa">
+            <Wordmark />
           </Link>
-          <Link href="/" className="text-xs text-muted font-bold uppercase tracking-widest hover:underline transition-colors">
+          <Link href="/" className="text-sm text-paper/70 hover:text-paper">
             ← Ana Sayfa
           </Link>
         </div>

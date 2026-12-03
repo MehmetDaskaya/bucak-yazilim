@@ -193,7 +193,11 @@ export const metadata: Metadata = {
 
   // ── Icons ─────────────────────────────────────────────────────────────────
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    icon: [
+      { url: '/brand/icon-64.png', sizes: '64x64', type: 'image/png' },
+      { url: '/brand/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: '/brand/apple-touch-icon.png',
   },
 
   // ── Manifest ──────────────────────────────────────────────────────────────

@@ -24,11 +24,13 @@ export function ArrowUpRight({ className = 'h-4 w-4' }: P) {
   );
 }
 
-export function Wordmark({ className = '' }: P) {
+/** Marka logosu: "b" işareti + "BUCAK / YAZILIM HİZMETLERİ" yazısı. Koyu zemin için (saydam PNG). */
+export function Wordmark({ className = '', size = 'md' }: P & { size?: 'md' | 'lg' }) {
+  const h = size === 'lg' ? 'h-16' : 'h-11';
   return (
-    <span className={`inline-flex items-baseline gap-[0.35em] text-[19px] font-bold leading-none tracking-[-0.03em] ${className}`}>
-      <span>Bucak</span>
-      <span className="font-normal">Yazılım</span>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <img src="/brand/logo-mark.png" alt="" width={187} height={192} className={`${h} w-auto`} />
+      <img src="/brand/logo-wordmark.png" alt="Bucak Yazılım Hizmetleri" width={457} height={96} className={`${size === 'lg' ? 'h-12' : 'h-[30px]'} w-auto`} />
     </span>
   );
 }

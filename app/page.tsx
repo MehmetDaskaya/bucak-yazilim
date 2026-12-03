@@ -58,7 +58,8 @@ export default function Home() {
   const hero = works.find((w) => w.slug === 'bold')!;
 
   return (
-    <>
+    <div className="pl-3 sm:pl-6 lg:pl-12">
+      <div aria-hidden="true" className="plaid-rail" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Nav />
 
@@ -117,6 +118,7 @@ export default function Home() {
           </div>
         </div>
 
+        <div aria-hidden="true" className="plaid-band" />
         {/* ── İŞLER ─────────────────────────────────────────────── */}
         <Section
           id="isler"
@@ -242,6 +244,7 @@ export default function Home() {
           </ol>
         </Section>
 
+        <div aria-hidden="true" className="plaid-band" />
         {/* ── DEMOLAR ───────────────────────────────────────────── */}
         <Section
           id="demolar"
@@ -280,6 +283,7 @@ export default function Home() {
         </Section>
       </main>
 
+      <div aria-hidden="true" className="plaid-band" />
       {/* ── ALT BİLGİ ─────────────────────────────────────────────── */}
       <footer className="bg-ink pb-28 pt-16 text-paper lg:pb-12">
         <div className="wrap">
@@ -295,7 +299,7 @@ export default function Home() {
 
           <div className="mt-20 grid gap-8 border-t border-paper/20 pt-8 text-[15px] text-paper/70 sm:grid-cols-3">
             <div>
-              <Wordmark className="text-paper" />
+              <Wordmark size="lg" />
               <p className="mt-3">Bucak, Burdur</p>
             </div>
             <ul className="space-y-1.5">
@@ -313,12 +317,12 @@ export default function Home() {
       </footer>
 
       {/* Mobil: sabit alt çubuk */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-ink bg-paper lg:hidden">
+      <div className="fixed bottom-0 left-3 right-0 z-40 grid sm:left-6 grid-cols-2 border-t border-ink bg-paper lg:hidden">
         <a href={`tel:${PHONE_TEL}`} className="py-4 text-center text-[15px] font-medium">Ara</a>
         <a href={WA_DEFAULT} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-ink py-4 text-[15px] font-medium text-paper">
           <WhatsAppIcon className="h-4 w-4 text-[#4ADE80]" /> WhatsApp
         </a>
       </div>
-    </>
+    </div>
   );
 }

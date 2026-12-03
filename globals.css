@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   body { @apply bg-paper text-ink; font-feature-settings: "ss01"; }
   ::selection { @apply bg-ink text-paper; }
   :focus-visible { outline: 2px solid #111; outline-offset: 3px; }
@@ -17,6 +17,19 @@
   .btn-ink { @apply btn bg-ink text-paper hover:bg-[#2b2b2b]; }
   .btn-line { @apply btn border border-ink text-ink hover:bg-ink hover:text-paper; }
   .link { @apply underline decoration-1 underline-offset-[5px] hover:decoration-2; }
+
+  /* Sarı-siyah-beyaz ekose. Arka plan sayfaya sabit: sol sütun ve şeritler tek kumaşın parçaları gibi hizalanır. */
+  .plaid {
+    /* Çapraz (45°) ve büyük ölçekli: 140px'lik tekrar. */
+    --stripe: transparent 0 22px, rgba(0,0,0,.55) 22px 62px, transparent 62px 68px,
+      rgba(255,255,255,.8) 68px 72px, transparent 72px 78px, rgba(0,0,0,.55) 78px 118px, transparent 118px 140px;
+    background-color: #FEDD58; /* logodaki sarı */
+    background-image: repeating-linear-gradient(45deg, var(--stripe)), repeating-linear-gradient(-45deg, var(--stripe));
+    background-attachment: fixed;
+    opacity: .86;
+  }
+  .plaid-rail { @apply plaid pointer-events-none fixed inset-y-0 left-0 z-[60] w-3 sm:w-6 lg:w-12; }
+  .plaid-band { @apply plaid h-8 w-full sm:h-10; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -16,8 +16,8 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav aria-label="Ana navigasyon" className="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur-sm">
-      <div className="wrap flex h-16 items-center justify-between">
+    <nav aria-label="Ana navigasyon" className="sticky top-0 z-50 bg-ink text-paper">
+      <div className="wrap flex h-20 items-center justify-between">
         <a href="/" aria-label="Bucak Yazılım ana sayfa">
           <Wordmark />
         </a>
@@ -25,14 +25,14 @@ export default function Nav() {
         <ul className="hidden items-center gap-8 text-[15px] md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="hover:underline hover:underline-offset-[6px]">{l.label}</a>
+              <a href={l.href} className="text-paper/80 hover:text-paper hover:underline hover:underline-offset-[6px]">{l.label}</a>
             </li>
           ))}
         </ul>
 
         <div className="hidden items-center gap-6 md:flex">
-          <a href={`tel:${PHONE_TEL}`} className="font-mono text-[13px] text-muted hover:text-ink">{PHONE_DISPLAY}</a>
-          <a href={WA_DEFAULT} target="_blank" rel="noopener noreferrer" className="bg-ink px-4 py-2 text-[14px] font-medium text-paper hover:bg-[#2b2b2b]">
+          <a href={`tel:${PHONE_TEL}`} className="font-mono text-[13px] text-paper/60 hover:text-paper">{PHONE_DISPLAY}</a>
+          <a href={WA_DEFAULT} target="_blank" rel="noopener noreferrer" className="bg-paper px-4 py-2 text-[14px] font-medium text-ink hover:bg-white">
             WhatsApp’tan yazın
           </a>
         </div>
@@ -49,9 +49,9 @@ export default function Nav() {
       </div>
 
       {open && (
-        <ul id="mobil-menu" className="wrap border-t border-rule pb-4 md:hidden">
+        <ul id="mobil-menu" className="wrap border-t border-paper/15 pb-4 md:hidden">
           {links.map((l) => (
-            <li key={l.href} className="border-b border-rule">
+            <li key={l.href} className="border-b border-paper/15">
               <a href={l.href} onClick={() => setOpen(false)} className="block py-4 text-2xl font-semibold tracking-tight">{l.label}</a>
             </li>
           ))}

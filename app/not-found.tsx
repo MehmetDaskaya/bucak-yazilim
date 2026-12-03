@@ -5,9 +5,9 @@ import { WhatsAppIcon, Wordmark } from './components/icons';
 export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col">
-      <div className="wrap flex h-16 items-center border-b border-rule">
+      <div className="bg-ink"><div className="wrap flex h-20 items-center">
         <a href="/" aria-label="Bucak Yazılım ana sayfa"><Wordmark /></a>
-      </div>
+      </div></div>
       <div className="wrap flex flex-1 flex-col justify-center py-20">
         <p className="label">Ön izleme</p>
         <h1 className="mt-4 max-w-[18ch] text-5xl font-semibold leading-[0.98] tracking-tightest sm:text-7xl">
